@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tiburón en la Playa</title> <link rel="stylesheet" href="live.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Tiburón en la Playa 🦈</h1> <canvas id="gameCanvas" width="800" height="250"></canvas>
+        <div id="game-info">
+            <span>Puntuación: <b id="score">0</b></span>
+            <span>Nivel: <b id="level">1</b></span>
+            <span>Máxima Puntuación: <b id="highScore">0</b></span>
+        </div>
+        <div id="game-over" class="hidden">
+            <h2>Game Over</h2>
+            <p>Tu puntuación fue: <b id="finalScore">0</b></p>
+            <input type="text" id="playerName" placeholder="Ingresa tu nombre" maxlength="10">
+            <button id="saveScoreBtn">Guardar</button>
+            <button id="restartBtn">Reiniciar</button>
+        </div>
+        <div id="leaderboard">
+            <h2>🏆 Tabla de Puntuaciones 🏆</h2>
+            <ul id="leaderboard-list"></ul>
+        </div>
+    </div>
+    <section id="otros-proyectos">
+        <h2>Mis Otros Proyectos</h2>
+        <nav>
+            <ul>
+                <li><a href="..//clima/clima.html">App del Clima</a></li>
+                <li><a href="../interactiva/interactiva.html">Página interactiva</a></li>
+                <li><a href="../cartaPresentacion/cartaPresentacion.html">Presentación</a></li>
+                <li><a href="../1erpaginaweb/Paginaweb.html">Primer Práctica</a></li>
+                <li><a href="../juego/Juego de Memoria con Cartas.html">Memorama</a></li>
+                <li><a href="../primerPractica/primerPractica.html">Login</a></li>
+                <li><a href="../piedra,papel,tijera/juegopT.html">Piedra, Papel o Tijera</a></li>
+            </ul>
+        </nav>
+    </section>
+
+    <script src="dinox.js"></script>
+</body>
+</html>
