@@ -1,201 +1,45 @@
-body {
-    /* CAMBIO: Fuente más limpia y legible */
-    font-family: Arial, Helvetica, sans-serif;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
-    /* CAMBIO: Paleta de colores de playa */
-    background-color: #87CEEB; /* Fondo azul cielo */
-    color: #333;
-    margin: 0;
-    min-height: 100vh;
-    padding: 20px 0;
-}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tiburón en la Playa</title> <link rel="stylesheet" href="live.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Tiburón en la Playa 🦈</h1> <canvas id="gameCanvas" width="800" height="250"></canvas>
+        <div id="game-info">
+            <span>Puntuación: <b id="score">0</b></span>
+            <span>Nivel: <b id="level">1</b></span>
+            <span>Máxima Puntuación: <b id="highScore">0</b></span>
+        </div>
+        <div id="game-over" class="hidden">
+            <h2>Game Over</h2>
+            <p>Tu puntuación fue: <b id="finalScore">0</b></p>
+            <input type="text" id="playerName" placeholder="Ingresa tu nombre" maxlength="10">
+            <button id="saveScoreBtn">Guardar</button>
+            <button id="restartBtn">Reiniciar</button>
+        </div>
+        <div id="leaderboard">
+            <h2>🏆 Tabla de Puntuaciones 🏆</h2>
+            <ul id="leaderboard-list"></ul>
+        </div>
+    </div>
+    <section id="otros-proyectos">
+        <h2>Mis Otros Proyectos</h2>
+        <nav>
+            <ul>
+                <li><a href="..//clima/clima.html">App del Clima</a></li>
+                <li><a href="../interactiva/interactiva.html">Página interactiva</a></li>
+                <li><a href="../cartaPresentacion/cartaPresentacion.html">Presentación</a></li>
+                <li><a href="../1erpaginaweb/Paginaweb.html">Primer Práctica</a></li>
+                <li><a href="../juego/Juego de Memoria con Cartas.html">Memorama</a></li>
+                <li><a href="../primerPractica/primerPractica.html">Login</a></li>
+                <li><a href="../piedra,papel,tijera/juegopT.html">Piedra, Papel o Tijera</a></li>
+            </ul>
+        </nav>
+    </section>
 
-.container {
-    text-align: center;
-    box-shadow: 0 8px 16px rgba(0,0,0,0.3);
-    padding: 25px;
-    border-radius: 15px;
-    background-color: #F4A460; /* Fondo color arena */
-    border: 3px solid #00008B; /* Borde azul oscuro */
-}
-
-h1 {
-    font-size: 2.8em;
-    color: #00008B; /* Título azul oscuro */
-    margin-bottom: 20px;
-}
-
-h1 img {
-    height: 1em;
-    vertical-align: middle;
-    margin-left: 10px;
-}
-
-canvas {
-    border: 4px solid #00008B; /* Borde azul oscuro */
-    background-color: #ADD8E6; /* Fondo de canvas azul claro */
-    margin-top: 15px;
-}
-
-#game-info {
-    display: flex;
-    justify-content: space-around;
-    width: 800px;
-    margin: 20px 0;
-    font-size: 1.3em;
-    font-weight: bold;
-    color: #00008B; /* Texto de info azul oscuro */
-}
-
-.hidden {
-    display: none;
-}
-
-#game-over {
-    margin-top: 25px;
-    padding: 15px;
-    background-color: #F0E68C; /* Fondo para game over color arena claro */
-    border-radius: 10px;
-    border: 2px solid #00008B;
-}
-
-#game-over h2 {
-    color: #DC143C; /* Color rojo para Game Over */
-    font-size: 2.5em;
-    margin-bottom: 10px;
-}
-
-#game-over p {
-    font-size: 1.2em;
-    margin-bottom: 15px;
-}
-
-#game-over input {
-    padding: 12px;
-    font-size: 1.1em;
-    margin: 5px;
-    border-radius: 8px;
-    border: 2px solid #00008B;
-    background-color: #fdfdfd;
-}
-
-#game-over button {
-    padding: 12px 20px;
-    font-size: 1.1em;
-    margin: 8px;
-    border-radius: 8px;
-    border: none;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
-    background-color: #FF7F50; /* Botón guardar color coral */
-    color: white;
-    font-weight: bold;
-    box-shadow: 0 4px #CD5C5C;
-}
-
-#game-over button:hover {
-    background-color: #CD5C5C;
-}
-
-#game-over button#restartBtn {
-    background-color: #1E90FF; /* Botón de reiniciar azul dodger */
-    box-shadow: 0 4px #1C86EE;
-}
-
-#game-over button#restartBtn:hover {
-    background-color: #1C86EE;
-}
-
-#leaderboard {
-    margin-top: 30px;
-    width: 450px;
-    text-align: left;
-    background-color: #B0E0E6; /* Fondo para leaderboard azul pálido */
-    border-radius: 10px;
-    padding: 15px;
-    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-    border: 2px solid #00008B;
-}
-
-#leaderboard h2 {
-    color: #00008B;
-    font-size: 1.8em;
-    margin-bottom: 15px;
-    text-align: center;
-}
-
-#leaderboard-list {
-    list-style: none;
-    padding: 0;
-}
-
-#leaderboard-list li {
-    background-color: #F5FFFA; /* Fondo de lista casi blanco (espuma de mar) */
-    border-bottom: 1px dashed #4682B4;
-    padding: 10px 15px;
-    display: flex;
-    justify-content: space-between;
-    font-size: 1.1em;
-    color: #000080;
-    border-radius: 5px;
-    margin-bottom: 5px;
-}
-
-#leaderboard-list li:nth-child(odd) {
-    background-color: #E0FFFF; /* Un poco más azulado */
-}
-
-#leaderboard-list li span:first-child {
-    font-weight: bold;
-}
-
-#otros-proyectos {
-    width: 800px;
-    margin: 40px auto;
-    padding: 20px;
-    background-color: #F4A460; /* Mismo color arena que el contenedor */
-    border: 3px solid #00008B; /* Mismo borde azul */
-    border-radius: 15px;
-    box-sizing: border-box;
-}
-
-#otros-proyectos h2 {
-    color: #00008B;
-    font-size: 1.8em;
-    margin-top: 0;
-    margin-bottom: 25px;
-    text-align: center;
-}
-
-#otros-proyectos nav ul {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 15px;
-}
-
-#otros-proyectos nav a {
-    display: block;
-    padding: 12px 20px;
-    background-color: #1E90FF; /* Color de fondo de los botones */
-    color: white;
-    font-size: 1em;
-    font-weight: bold;
-    text-decoration: none;
-    border-radius: 8px;
-    transition: all 0.2s ease-in-out;
-    box-shadow: 0 4px #1C86EE;
-}
-
-#otros-proyectos nav a:hover {
-    background-color: #1C86EE;
-    transform: translateY(-2px);
-    box-shadow: 0 6px #1C86EE;
-}
-/* CORRECCIÓN: Se eliminó una llave '}' extra que estaba al final del archivo */
+    <script src="dinox.js"></script>
+</body>
+</html>
